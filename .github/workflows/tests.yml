@@ -17,7 +17,9 @@ jobs:
         run: python -m unittest sprint2.test_game sprint3.tests.test_game sprint3.tests.test_recording test_deck -v
       - name: Test Sprint 4 rules recordings and timers
         run: python -m unittest sprint4.tests.test_game sprint4.tests.test_recording sprint4.tests.test_timer -v
+      - name: Test Sprint 5 review cases
+        run: python -m unittest sprint5.tests.test_review -v
       - name: Install Tkinter and virtual display
         run: sudo apt-get update && sudo apt-get install -y python3-tk xvfb
       - name: Test graphical interfaces
-        run: xvfb-run -a python -m unittest sprint2.test_gui sprint3.tests.test_gui sprint4.tests.test_gui -v
+        run: xvfb-run -a python -m unittest sprint2.test_gui sprint3.tests.test_gui sprint4.tests.test_gui sprint5.tests.test_gui_review -v

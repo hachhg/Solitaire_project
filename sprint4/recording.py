@@ -58,7 +58,9 @@ class GameReplay:
         """Validate the entire file before it replaces a game in the GUI."""
         try:
             data = json.loads(Path(path).read_text(encoding="utf-8"))
-            if not isinstance(data, dict) or data.get("version") != 1:
+            if (not isinstance(data, dict)
+                    or type(data.get("version")) is not int
+                    or data["version"] != 1):
                 raise ValueError("Unsupported recording format.")
             if not isinstance(data["events"], list):
                 raise ValueError("The recording needs a list of events.")
@@ -100,9 +102,10 @@ class GameReplay:
                 raise ValueError("The recording contains an illegal move.")
         elif action == "randomize" and self._game.MODE == "Manual":
             count = self._game.get_peg_count()
-            self._game.restore_position(event["pegs"], self._game.get_move_count())
-            if self._game.get_peg_count() != count:
+            positions = event["pegs"]
+            if not isinstance(positions, list) or len(positions) != count:
                 raise ValueError("Randomization changed the number of pegs.")
+            self._game.restore_position(positions, self._game.get_move_count())
         else:
             raise ValueError("Unknown action or randomization in automated mode.")
         self._index += 1
